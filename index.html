@@ -1,285 +1,409 @@
-
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
 <style>
-:root{
-  --accent:#5b8cff;
-  --btn-size:48px;
-}
-html, body {
-  height: 100%;
-  margin: 0;
-  background: transparent;
-  font-family: Inter, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-  color: #e6eef8;
-}
-.wrap {
-  max-width: 1000px;
-  margin: 2px 0;
-  padding: 0;
+:root {
+  --accent: #5b8cff;
+  --page-background: #202328;
+  --button-size: 48px;
 }
 
-/* Carousel */
-.carousel {
-  position: relative;
-  overflow: hidden;
-  border-radius: 18px;
-  background: transparent;
-  box-shadow: 0 8px 30px rgba(2,6,23,0);
-  user-select: none;
-}
-.track {
-  display: flex;
-  transition: transform .35s cubic-bezier(.2,.9,.2,1);
-  will-change: transform;
-}
-.slide {
-  min-width: 100%;
-  padding: 0;
+* {
   box-sizing: border-box;
 }
-.slide-inner {
-  border-radius: 14px;
+
+html,
+body {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
   overflow: hidden;
-  background: transparent;
-  height: 520px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: var(--page-background);
+  font-family: Inter, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  scrollbar-width: none;
 }
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+.wrap {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--page-background);
+}
+
+.carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--page-background);
+  user-select: none;
+}
+
+.track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.35s cubic-bezier(.2, .9, .2, 1);
+  will-change: transform;
+  touch-action: pan-y;
+}
+
+.slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  min-width: 100%;
+  overflow: hidden;
+}
+
+.slide-inner {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
 .slide-inner img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
-/* Buttons */
+/* Navigation */
+
 .btn {
   position: absolute;
   top: 50%;
-  transform: translateY(-50%);
-  width: var(--btn-size);
-  height: var(--btn-size);
-  border-radius: 50%;
-  background: rgba(5,10,30,0.6);
-  backdrop-filter: blur(6px);
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(255,255,255,0.06);
+  width: var(--button-size);
+  height: var(--button-size);
+  padding: 0;
+  transform: translateY(-50%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  background: rgba(5, 10, 30, 0.68);
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.45);
+  backdrop-filter: blur(6px);
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(2,6,23,0.6);
-  z-index: 10; /* Ensures buttons are above the track */
 }
+
+.btn:hover {
+  background: rgba(5, 10, 30, 0.85);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .btn svg {
   width: 20px;
   height: 20px;
   fill: #fff;
 }
-.btn.left { left: 18px; }
-.btn.right { right: 18px; }
 
-/* Dots */
+.btn.left {
+  left: 18px;
+}
+
+.btn.right {
+  right: 18px;
+}
+
+/* Dots sit on top of the image */
+
 .dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  z-index: 20;
   display: flex;
   gap: 8px;
-  justify-content: center;
-  padding: 12px 0;
+  transform: translateX(-50%);
 }
+
 .dot {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
-  background: rgba(210,210,210,0.8);
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
   cursor: pointer;
 }
+
 .dot.active {
   background: var(--accent);
 }
 
-/* Responsive */
-@media (max-width:800px){
-  .slide-inner{ height:62vw; }
-  .btn{ width:40px; height:40px; }
+@media (max-width: 800px) {
+  :root {
+    --button-size: 40px;
+  }
+
+  .btn.left {
+    left: 10px;
+  }
+
+  .btn.right {
+    right: 10px;
+  }
+
+  .dots {
+    bottom: 10px;
+  }
 }
 </style>
 </head>
+
 <body>
 <div class="wrap">
-  <div id="carousel" class="carousel" aria-roledescription="carousel">
+  <div
+    id="carousel"
+    class="carousel"
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="Image carousel"
+    tabindex="0"
+  >
     <div id="track" class="track"></div>
-    <button class="btn left" id="prevBtn" aria-label="Previous">
-      <svg viewBox="0 0 24 24" focusable="false"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+
+    <button class="btn left" id="prevBtn" type="button" aria-label="Previous image">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"></path>
+      </svg>
     </button>
-    <button class="btn right" id="nextBtn" aria-label="Next">
-      <svg viewBox="0 0 24 24" focusable="false"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+
+    <button class="btn right" id="nextBtn" type="button" aria-label="Next image">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z"></path>
+      </svg>
     </button>
+
+    <div id="dots" class="dots"></div>
   </div>
-  <div id="dots" class="dots" aria-hidden="true"></div>
 </div>
 
 <script>
 const images = [
-    'https://cdn.shopify.com/s/files/1/0055/5525/7434/files/PVD-1.png?v=1765910801',
-    'https://cdn.shopify.com/s/files/1/0055/5525/7434/files/PVD-2.png?v=1765910800',
-    'https://cdn.shopify.com/s/files/1/0055/5525/7434/files/PVD-3.png?v=1765910800'
+  "https://cdn.shopify.com/s/files/1/0055/5525/7434/files/EGCC6.png?v=1762794631",
+  "https://cdn.shopify.com/s/files/1/0055/5525/7434/files/EGCC2.png?v=1762794629",
+  "https://cdn.shopify.com/s/files/1/0055/5525/7434/files/EGCC4.png?v=1762794630",
+  "https://cdn.shopify.com/s/files/1/0055/5525/7434/files/EGCC3.png?v=1762794630",
+  "https://cdn.shopify.com/s/files/1/0055/5525/7434/files/EGCC5.png?v=1762794629",
+  "https://cdn.shopify.com/s/files/1/0055/5525/7434/files/EGCC1.png?v=1762794628"
 ];
 
-const track = document.getElementById('track');
-const prevBtn = document.getElementById('prevBtn');
-const nextBtn = document.getElementById('nextBtn');
-const dotsWrap = document.getElementById('dots');
+const carousel = document.getElementById("carousel");
+const track = document.getElementById("track");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const dotsWrap = document.getElementById("dots");
 
-let slides = [];
 let index = 1;
-let isDragging = false;
-let startX = 0;
-let currentTranslate = 0;
-let prevTranslate = 0;
-let isMoving = false; // Prevents fast clicks during transition
+let moving = false;
+let transitionTimer;
 
-// Function to create a single slide element
-function makeSlide(src, idx){
-    const s = document.createElement('div');
-    s.className = 'slide';
-    const inner = document.createElement('div');
-    inner.className = 'slide-inner';
-    const img = document.createElement('img');
-    img.src = src;
-    img.alt = `Slide ${idx + 1}`;
-    inner.appendChild(img);
-    s.appendChild(inner);
-    return s;
+let dragging = false;
+let startX = 0;
+let dragOffset = 0;
+let pointerId = null;
+
+function makeSlide(src, imageIndex, clone = false) {
+  const slide = document.createElement("div");
+  slide.className = "slide";
+  slide.setAttribute("aria-hidden", clone ? "true" : "false");
+
+  const inner = document.createElement("div");
+  inner.className = "slide-inner";
+
+  const image = document.createElement("img");
+  image.src = src;
+  image.alt = clone ? "" : `Carousel image ${imageIndex + 1}`;
+  image.draggable = false;
+
+  inner.appendChild(image);
+  slide.appendChild(inner);
+
+  return slide;
 }
 
-// Builds the carousel with cloned slides for infinite loop effect
-function buildCarousel(){
-    track.innerHTML = '';
-    const first = makeSlide(images[0], 0);
-    const last = makeSlide(images[images.length - 1], images.length - 1);
+function buildCarousel() {
+  track.replaceChildren();
+  dotsWrap.replaceChildren();
 
-    // Add cloned last slide to the beginning
-    track.appendChild(last.cloneNode(true));
-    // Add all original slides
-    images.forEach((src, i) => track.appendChild(makeSlide(src, i)));
-    // Add cloned first slide to the end
-    track.appendChild(first.cloneNode(true));
+  track.appendChild(
+    makeSlide(images[images.length - 1], images.length - 1, true)
+  );
 
-    slides = Array.from(track.children);
+  images.forEach((src, imageIndex) => {
+    track.appendChild(makeSlide(src, imageIndex));
+  });
 
-    dotsWrap.innerHTML = '';
-    images.forEach((_, i) => {
-        const d = document.createElement('div');
-        d.className = 'dot';
-        d.dataset.i = i;
-        d.addEventListener('click', () => goTo(i));
-        dotsWrap.appendChild(d);
+  track.appendChild(makeSlide(images[0], 0, true));
+
+  images.forEach((_, dotIndex) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "dot";
+    dot.setAttribute("aria-label", `Show image ${dotIndex + 1}`);
+
+    dot.addEventListener("click", () => {
+      if (moving || dragging) return;
+
+      index = dotIndex + 1;
+      updateDots();
+      animate();
     });
 
+    dotsWrap.appendChild(dot);
+  });
+
+  index = 1;
+  setPosition(false);
+  updateDots();
+}
+
+function setPosition(animate = true, offset = 0) {
+  track.style.transition = animate
+    ? "transform 0.35s cubic-bezier(.2, .9, .2, 1)"
+    : "none";
+
+  track.style.transform =
+    `translate3d(calc(${-index * 100}% + ${offset}px), 0, 0)`;
+}
+
+function animate() {
+  moving = true;
+  setPosition(true);
+
+  clearTimeout(transitionTimer);
+  transitionTimer = setTimeout(finishTransition, 450);
+}
+
+function finishTransition() {
+  if (!moving) return;
+
+  clearTimeout(transitionTimer);
+
+  if (index === 0) {
+    index = images.length;
+    setPosition(false);
+  } else if (index === images.length + 1) {
     index = 1;
-    applyTranslate(false);
-    updateDots();
-    isMoving = false; // Reset the flag after initial setup
+    setPosition(false);
+  }
+
+  moving = false;
+  updateDots();
 }
 
-// Applies the CSS transform to the track
-function applyTranslate(animate = true){
-    isMoving = true;
-    track.style.transition = animate ? 'transform .35s cubic-bezier(.2,.9,.2,1)' : 'none';
-    track.style.transform = `translateX(${-index * 100}%)`;
+function updateDots() {
+  const activeIndex =
+    (index - 1 + images.length) % images.length;
+
+  Array.from(dotsWrap.children).forEach((dot, dotIndex) => {
+    const active = dotIndex === activeIndex;
+    dot.classList.toggle("active", active);
+    dot.setAttribute("aria-current", active ? "true" : "false");
+  });
 }
 
-// Updates the active state of the dots
-function updateDots(){
-    const dots = Array.from(dotsWrap.children);
-    dots.forEach(d => d.classList.remove('active'));
-    const imgIndex = (index - 1 + images.length) % images.length;
-    if(dots[imgIndex]) dots[imgIndex].classList.add('active');
+function moveBy(amount) {
+  if (moving || dragging) return;
+
+  index += amount;
+  updateDots();
+  animate();
 }
 
-// Navigates to a specific slide by its index
-function goTo(i){
-    if(isMoving) return;
-    index = i + 1;
-    applyTranslate();
-    updateDots();
-}
+prevBtn.addEventListener("click", () => moveBy(-1));
+nextBtn.addEventListener("click", () => moveBy(1));
 
-// Navigates to the next slide
-nextBtn.addEventListener('click', ()=>{
-    if(isMoving) return;
-    index++;
-    applyTranslate();
+track.addEventListener("transitionend", finishTransition);
+
+carousel.addEventListener("keydown", event => {
+  if (event.key === "ArrowLeft") {
+    event.preventDefault();
+    moveBy(-1);
+  }
+
+  if (event.key === "ArrowRight") {
+    event.preventDefault();
+    moveBy(1);
+  }
 });
 
-// Navigates to the previous slide
-prevBtn.addEventListener('click', ()=>{
-    if(isMoving) return;
-    index--;
-    applyTranslate();
+/* Mouse and touch dragging */
+
+track.addEventListener("pointerdown", event => {
+  if (moving) return;
+
+  dragging = true;
+  startX = event.clientX;
+  dragOffset = 0;
+  pointerId = event.pointerId;
+
+  track.setPointerCapture(pointerId);
+  setPosition(false);
 });
 
-// Handles the infinite loop effect after a transition
-track.addEventListener('transitionend', ()=>{
-    if(index === 0) index = images.length;
-    if(index === images.length + 1) index = 1;
-    applyTranslate(false);
-    updateDots();
-    isMoving = false; // Reset flag after transition
+track.addEventListener("pointermove", event => {
+  if (!dragging || event.pointerId !== pointerId) return;
+
+  dragOffset = event.clientX - startX;
+  setPosition(false, dragOffset);
 });
 
-// --- Drag support ---
-const dragStart = (e) => {
-    isDragging = true;
-    startX = e.clientX || e.touches[0].clientX;
-    prevTranslate = -index * track.clientWidth;
-    track.style.transition = 'none';
-    if (e.pointerId) {
-        track.setPointerCapture(e.pointerId);
-    }
-};
+function finishDrag(event) {
+  if (!dragging || event.pointerId !== pointerId) return;
 
-const dragMove = (e) => {
-    if (!isDragging) return;
-    const currentX = e.clientX || e.touches[0].clientX;
-    currentTranslate = prevTranslate + (currentX - startX);
-    track.style.transform = `translateX(${currentTranslate}px)`;
-};
+  const threshold = Math.min(100, carousel.clientWidth * 0.15);
 
-const dragEnd = (e) => {
-    if (!isDragging) return;
-    isDragging = false;
+  if (Math.abs(dragOffset) >= threshold) {
+    index += dragOffset < 0 ? 1 : -1;
+  }
 
-    // Calculate which slide to snap to based on drag distance
-    const slideWidth = track.clientWidth;
-    const movedBy = currentTranslate - prevTranslate;
-    const dragDistanceInSlides = movedBy / slideWidth;
-    
-    // Determine the new index by rounding to the nearest full slide
-    index = Math.round(index - dragDistanceInSlides);
+  dragging = false;
 
-    // Ensure the index stays within the valid range for our looping logic
-    if (index === 0) index = images.length;
-    else if (index > images.length) index = 1;
+  if (track.hasPointerCapture(pointerId)) {
+    track.releasePointerCapture(pointerId);
+  }
 
-    applyTranslate(); // Snap to the correct slide
+  pointerId = null;
+  dragOffset = 0;
 
-    if (e.pointerId) {
-        track.releasePointerCapture(e.pointerId);
-    }
-    isMoving = false; // Reset the flag after drag ends
-};
+  updateDots();
+  animate();
+}
 
-// Use pointer events for unified mouse and touch handling
-track.addEventListener('pointerdown', dragStart);
-track.addEventListener('pointermove', dragMove);
-track.addEventListener('pointerup', dragEnd);
-track.addEventListener('pointercancel', dragEnd);
-track.addEventListener('pointerleave', dragEnd);
+track.addEventListener("pointerup", finishDrag);
+track.addEventListener("pointercancel", finishDrag);
 
 buildCarousel();
 </script>
